@@ -169,7 +169,7 @@ function Index() {
             ))}
           </div>
           <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {PROPERTIES.slice(0, 6).map((p) => <PropertyCard key={p.id} p={p} />)}
+            {[PROPERTIES[6]!, ...PROPERTIES.slice(0, 5)].map((p) => <PropertyCard key={p.id} p={p} />)}
           </div>
         </div>
       </section>
