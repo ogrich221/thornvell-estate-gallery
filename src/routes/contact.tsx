@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHero } from "@/components/site/Layout";
 import { EnquiryForm } from "@/components/site/EnquiryForm";
-import { ContactDetails } from "./index";
+import { ContactDetails } from "@/components/site/Shared";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({

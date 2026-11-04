@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHero } from "@/components/site/Layout";
 import { ARTICLES } from "@/lib/data";
-import { ArticleCard } from "./index";
+import { ArticleCard } from "@/components/site/Shared";
 
 export const Route = createFileRoute("/insights")({
   head: () => ({
