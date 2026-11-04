@@ -87,7 +87,7 @@ function Testimonials() {
     const t = setInterval(() => setI((x) => (x + 1) % TESTIMONIALS.length), 6000);
     return () => clearInterval(t);
   }, []);
-  const t = TESTIMONIALS[i];
+  const t = TESTIMONIALS[i]!;
   return (
     <section className="bg-navy py-28 text-ivory">
       <div className="mx-auto max-w-4xl px-6 text-center">
