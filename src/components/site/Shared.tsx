@@ -26,7 +26,7 @@ export function ArticleCard({ a, size }: { a: (typeof ARTICLES)[number]; size?: 
       <p className={cn("mt-5 text-sm text-muted-foreground", row && "lg:mt-0")}>{category}, {formatDate(a.date, lang)}</p>
       <h3 className={lead ? "mt-2 text-3xl leading-tight text-ink md:text-4xl" : "mt-2 text-2xl leading-snug text-ink"}>{title}</h3>
       <p className="mt-3 max-w-prose text-muted-foreground">{intro}</p>
-      <Link to="/insights" className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-ink underline decoration-gold decoration-2 underline-offset-4">{t.common.read} <ArrowRight size={14} className="rtl:rotate-180" /></Link>
+      <Link to="/insights/$slug" params={{ slug: a.slug }} className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-ink underline decoration-gold decoration-2 underline-offset-4">{t.common.read} <ArrowRight size={14} className="rtl:rotate-180" /></Link>
       </div>
     </article>
   );

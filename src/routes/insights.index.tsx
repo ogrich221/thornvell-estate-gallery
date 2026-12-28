@@ -4,7 +4,7 @@ import { ARTICLES } from "@/lib/data";
 import { ArticleCard } from "@/components/site/Shared";
 import { useI18n } from "@/lib/i18n";
 
-export const Route = createFileRoute("/insights")({
+export const Route = createFileRoute("/insights/")({
   staticData: { sitemap: true },
   head: ({ match: { context: { t } } }) => ({
     meta: [

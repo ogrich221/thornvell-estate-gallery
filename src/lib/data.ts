@@ -58,6 +58,23 @@ export const STATES = Array.from(new Set(PROPERTIES.map((p) => p.state)))
   .sort()
   .map((state) => ({ state, cities: PROPERTIES.filter((p) => p.state === state).map((p) => p.city) }));
 
+const MODES = ["buy", "rent"] as const;
+const SORTS = ["featured", "price-asc", "price-desc", "size-desc"] as const;
+export const PRICE_BANDS = ["0-500000", "500000-2000000", "2000000-"] as const;
+
+export type PropertySearch = { location?: string; type?: string; mode?: "buy" | "rent"; price?: string; sort?: (typeof SORTS)[number]; saved?: boolean };
+
+/** Keeps the filters a link can really use, so a mistyped or shortened link still opens the full list. */
+export function parsePropertySearch(raw: Record<string, unknown>): PropertySearch {
+  const pick = <T extends string>(key: string, allowed: readonly T[]) => allowed.find((v) => v === raw[key]);
+  const location = pick("location", STATES.flatMap((s) => [s.state, ...s.cities]));
+  const type = pick("type", [...Object.keys(TYPE_GROUPS), ...Object.values(TYPE_GROUPS).flat()]);
+  const mode = pick("mode", MODES);
+  const price = pick("price", PRICE_BANDS);
+  const sort = pick("sort", SORTS);
+  return { ...(location && { location }), ...(type && { type }), ...(mode && { mode }), ...(price && { price }), ...(sort && { sort }), ...(raw["saved"] === true && { saved: true }) };
+}
+
 export const locationOf = (p: Property) => `${p.city}, ${p.state}`;
 
 export type PropertyFilter = { location?: string | undefined; type?: string | undefined; mode?: "buy" | "rent" | undefined; price?: string | undefined };

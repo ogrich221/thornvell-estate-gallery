@@ -76,7 +76,7 @@ function Detail() {
               <p className="font-display text-3xl text-ink">{formatPrice(p, t)}</p>
               <span className="bg-navy px-3 py-1 text-xs font-semibold text-gold">{t.status[p.status]}</span>
             </div>
-            <div className="mt-6 flex gap-6 text-sm text-muted-foreground">
+            <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground">
               {p.beds > 0 && <span className="flex items-center gap-2"><BedDouble size={16} /> {fill(t.common.beds, { n: p.beds })}</span>}
               {p.baths > 0 && <span className="flex items-center gap-2"><Bath size={16} /> {fill(t.common.baths, { n: p.baths })}</span>}
               <span className="flex items-center gap-2"><Maximize size={16} /> {fill(t.common.sqft, { n: num(p.size) })}</span>

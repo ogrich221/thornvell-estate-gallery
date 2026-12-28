@@ -17,3 +17,7 @@
 - [x] contactourteam@thornvellassests.click as the support and contact address everywhere
 - [x] Enquiry forms save every message and email the team
 - [ ] Full enquiry text in the team email — waits on the owner setting up the thornvellassests.click email domain
+- [x] Full test of every page and feature
+- [x] "Read article" opens the full article, in all 10 languages
+- [x] Mistyped property links open the full list
+- [ ] Replace the 10 made-up properties — waits on the owner's real listings

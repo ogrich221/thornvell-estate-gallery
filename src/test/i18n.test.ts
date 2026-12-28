@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
 
 import { openPoints } from "@/lib/checklist";
-import { filterProperties } from "@/lib/data";
+import { filterProperties, parsePropertySearch } from "@/lib/data";
 import { DICTS, LANGS } from "@/lib/i18n";
+import { ARTICLE_BODIES } from "@/lib/i18n/articles";
 import { en } from "@/lib/i18n/en";
 
 // Path of every text, with the placeholders it must keep.
@@ -22,6 +23,10 @@ describe("languages", () => {
   it.each(LANGS.map((l) => l.code))("has every text in %s", async (code) => {
     expect(shape(await DICTS[code]()).sort()).toEqual(shape(en).sort());
   });
+
+  it.each(LANGS.map((l) => l.code))("has every full article in %s", async (code) => {
+    expect(shape(await ARTICLE_BODIES[code]()).sort()).toEqual(shape(await ARTICLE_BODIES.en()).sort());
+  });
 });
 
 describe("signing checklist", () => {
@@ -38,5 +43,10 @@ describe("property search", () => {
     expect(ids({ location: "Seattle" })).toEqual(["linden-apartments"]);
     expect(ids({ type: "commercial" })).toEqual(["meridian-tower", "marlowe-shop"]);
     expect(ids({ type: "villas", mode: "rent" })).toEqual([]);
+  });
+
+  it("ignores filters a mistyped link gets wrong and keeps the right ones", () => {
+    expect(parsePropertySearch({ mode: "foo", price: "abc", sort: "x", saved: "maybe", type: "castle", location: "Mars" })).toEqual({});
+    expect(parsePropertySearch({ mode: "rent", location: "New York", price: "0-500000", saved: true })).toEqual({ mode: "rent", location: "New York", price: "0-500000", saved: true });
   });
 });

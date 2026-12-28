@@ -1,24 +1,14 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { z } from "zod";
 import { LocationOptions, TypeOptions } from "@/components/site/FilterOptions";
-import { filterProperties } from "@/lib/data";
+import { filterProperties, parsePropertySearch } from "@/lib/data";
 import { PageHero } from "@/components/site/Layout";
 import { PropertyCard } from "@/components/site/PropertyCard";
 import { fill, useI18n } from "@/lib/i18n";
 import { useFavorites } from "@/lib/favorites";
 
-const search = z.object({
-  location: z.string().optional(),
-  type: z.string().optional(),
-  mode: z.enum(["buy", "rent"]).optional(),
-  price: z.string().optional(),
-  sort: z.enum(["featured", "price-asc", "price-desc", "size-desc"]).optional(),
-  saved: z.boolean().optional(),
-});
-
 export const Route = createFileRoute("/properties/")({
   staticData: { sitemap: true },
-  validateSearch: search,
+  validateSearch: parsePropertySearch,
   head: ({ match: { context: { t } } }) => ({
     meta: [
       { title: `${t.nav.properties} — Thornvell Assets Realty` },
@@ -35,7 +25,7 @@ export const Route = createFileRoute("/properties/")({
 function Properties() {
   const { t } = useI18n();
   const l = t.list;
-  const s = Route.useSearch();
+  const s = parsePropertySearch(Route.useSearch());
   const nav = useNavigate({ from: "/properties/" });
   const { favs } = useFavorites();
   const set = (patch: Record<string, unknown>) => nav({ search: (prev) => ({ ...prev, ...patch }) as never, replace: true });
