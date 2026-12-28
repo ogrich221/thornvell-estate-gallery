@@ -51,12 +51,21 @@ export const PROPERTIES: Property[] = [
   { id: "garnet-townhouse", name: "Garnet Row Townhouse", city: "Boston", state: "Massachusetts", type: "townhouses", mode: "buy", price: 4875000, beds: 4, baths: 3, size: 3100, status: "Available", images: [townhouse, interior] },
   { id: "harbour-apartment", name: "Harbor Walk Apartment", city: "Miami", state: "Florida", type: "apartments", mode: "buy", price: 1600000, beds: 2, baths: 2, size: 1450, status: "Available", images: [marina] },
   { id: "marlowe-shop", name: "Marlowe Corner Shop", city: "Brooklyn", state: "New York", type: "shops", mode: "rent", price: 11875, beds: 0, baths: 1, size: 1200, status: "Available", images: [shop] },
+  { id: "dublin-ballsbridge-townhouse", name: "Ballsbridge Georgian Townhouse", city: "Dublin", state: "Ireland", type: "townhouses", mode: "buy", price: 2850000, beds: 4, baths: 4, size: 3600, status: "Available", images: [townhouse, interior] },
+  { id: "dublin-docklands-penthouse", name: "Grand Canal Dock Penthouse", city: "Dublin", state: "Ireland", type: "penthouses", mode: "rent", price: 6800, beds: 3, baths: 3, size: 2250, status: "Available", images: [apartment, interior, marina] },
+  { id: "dublin-ifsc-offices", name: "Liffey Quay Commercial Suites", city: "Dublin", state: "Ireland", type: "offices", mode: "rent", price: 28000, beds: 0, baths: 6, size: 14500, status: "Available", images: [commercial, invest] },
+  { id: "cork-harbour-villa", name: "Blackrock Harbour Villa", city: "Cork", state: "Ireland", type: "villas", mode: "buy", price: 1750000, beds: 5, baths: 4, size: 4800, status: "Available", images: [hero, interior, home] },
+  { id: "cork-st-patrick-shop", name: "St. Patrick’s Street Corner Retail", city: "Cork", state: "Ireland", type: "shops", mode: "rent", price: 7500, beds: 0, baths: 1, size: 1500, status: "Under Offer", images: [shop] },
+  { id: "galway-bay-land", name: "Salthill Coastal Land", city: "Galway", state: "Ireland", type: "land", mode: "buy", price: 620000, beds: 0, baths: 0, size: 87120, status: "Available", images: [land, estate] },
+  { id: "limerick-shannon-apartments", name: "Shannon Quarter Apartment Building", city: "Limerick", state: "Ireland", type: "buildings", mode: "buy", price: 4100000, beds: 18, baths: 18, size: 19500, status: "Available", images: [invest, apartment] },
+  { id: "waterford-suir-estate", name: "Suir Valley Gated Estate", city: "Waterford", state: "Ireland", type: "gated", mode: "buy", price: 980000, beds: 4, baths: 3, size: 3750, status: "Coming Soon", images: [estate, home, interior] },
+  { id: "kilkenny-nore-land", name: "Nore Valley Land", city: "Kilkenny", state: "Ireland", type: "land", mode: "buy", price: 540000, beds: 0, baths: 0, size: 130680, status: "Available", images: [land, estate] },
 ];
 
 /** States with their cities, for the location menus. */
 export const STATES = Array.from(new Set(PROPERTIES.map((p) => p.state)))
   .sort()
-  .map((state) => ({ state, cities: PROPERTIES.filter((p) => p.state === state).map((p) => p.city) }));
+  .map((state) => ({ state, cities: Array.from(new Set(PROPERTIES.filter((p) => p.state === state).map((p) => p.city))) }));
 
 const MODES = ["buy", "rent"] as const;
 const SORTS = ["featured", "price-asc", "price-desc", "size-desc"] as const;

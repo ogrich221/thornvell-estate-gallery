@@ -41,7 +41,8 @@ describe("property search", () => {
     const ids = (f: Parameters<typeof filterProperties>[0]) => filterProperties(f).map((p) => p.id);
     expect(ids({ location: "New York" })).toEqual(["skyline-penthouse", "marlowe-shop"]);
     expect(ids({ location: "Seattle" })).toEqual(["linden-apartments"]);
-    expect(ids({ type: "commercial" })).toEqual(["meridian-tower", "marlowe-shop"]);
+    expect(ids({ location: "Dublin" })).toEqual(["dublin-ballsbridge-townhouse", "dublin-docklands-penthouse", "dublin-ifsc-offices"]);
+    expect(ids({ type: "commercial" })).toEqual(["meridian-tower", "marlowe-shop", "dublin-ifsc-offices", "cork-st-patrick-shop"]);
     expect(ids({ type: "villas", mode: "rent" })).toEqual([]);
   });
 

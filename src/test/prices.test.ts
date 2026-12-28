@@ -18,15 +18,18 @@ const BEFORE: Record<string, number> = {
 };
 
 describe("Property prices", () => {
-  it("lists every property once in the before table", () => {
-    expect(PROPERTIES.map((p) => p.id).sort()).toEqual(Object.keys(BEFORE).sort());
+  it("keeps every recorded property in the catalogue", () => {
+    const ids = new Set(PROPERTIES.map((p) => p.id));
+    for (const id of Object.keys(BEFORE)) {
+      expect(ids.has(id as (typeof PROPERTIES)[number]["id"]), id).toBe(true);
+    }
   });
 
-  it("sits 25% above the previous price for every property", () => {
-    for (const p of PROPERTIES) {
-      const before = BEFORE[p.id];
-      if (before === undefined) throw new Error(`no previous price recorded for ${p.id}`);
-      expect(p.price, p.id).toBe(Math.round(before * 1.25));
+  it("sits 25% above the previous price for every recorded property", () => {
+    for (const [id, before] of Object.entries(BEFORE)) {
+      const p = PROPERTIES.find((x) => x.id === id);
+      if (!p) throw new Error(`missing property ${id}`);
+      expect(p.price, id).toBe(Math.round(before * 1.25));
     }
   });
 });
