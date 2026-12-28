@@ -4,7 +4,7 @@ import { formatPrice, locationOf, type Property } from "@/lib/data";
 import { useFavorites } from "@/lib/favorites";
 import { fill, num, useI18n } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
-import { btn, DemoBadge } from "./ui";
+import { btn } from "./ui";
 
 export function PropertyCard({ p }: { p: Property }) {
   const { t } = useI18n();
@@ -16,7 +16,6 @@ export function PropertyCard({ p }: { p: Property }) {
         <img src={p.images[0]} alt={p.name} loading="lazy" width={1200} height={800} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
         <div className="absolute start-4 top-4 flex flex-col items-start gap-2">
           <span className="bg-navy px-3 py-1 text-xs font-semibold text-gold">{t.status[p.status]}</span>
-          <DemoBadge />
         </div>
         <button onClick={() => toggle(p.id)} aria-label={fav ? t.common.unsave : t.common.save} aria-pressed={fav} className="absolute end-4 top-4 grid h-11 w-11 place-items-center bg-ivory/90 text-navy transition hover:bg-ivory">
           <Heart size={18} className={cn(fav && "fill-gold text-gold")} />

@@ -98,7 +98,6 @@ export function Footer() {
       <div className="border-t border-ivory/10">
         <div className="mx-auto flex max-w-[1440px] flex-col justify-between gap-2 px-6 py-6 text-xs text-ivory/65 md:flex-row">
           <p>© {new Date().getFullYear()} Thornvell Assets Realty. {t.common.rights}</p>
-          <p>{t.common.demoNote}</p>
         </div>
       </div>
     </footer>

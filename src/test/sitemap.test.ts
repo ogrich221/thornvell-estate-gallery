@@ -3,7 +3,7 @@ import { getRouter } from "@/router";
 import { isSitemapRouteIncluded, sitemapStaticPaths, sitemapXML } from "@/lib/sitemap";
 
 describe("Public sitemap", () => {
-  it("discovers public pages from the router without including demo property details", () => {
+  it("discovers public pages from the router without including property detail routes", () => {
     const router = getRouter();
     expect(sitemapStaticPaths(router)).toEqual([
       "/", "/about", "/contact", "/insights", "/properties", "/sell",

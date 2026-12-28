@@ -3,7 +3,7 @@ import { useState } from "react";
 import { ArrowLeft, Bath, BedDouble, Check, Heart, MapPin, Maximize, Mail } from "lucide-react";
 import { CONTACT, formatPrice, locationOf, PROPERTIES } from "@/lib/data";
 import { EnquiryForm } from "@/components/site/EnquiryForm";
-import { btn, DemoBadge } from "@/components/site/ui";
+import { btn } from "@/components/site/ui";
 import { fill, num, useI18n } from "@/lib/i18n";
 import { useFavorites } from "@/lib/favorites";
 import { cn } from "@/lib/utils";
@@ -57,7 +57,6 @@ function Detail() {
         <div className="grid gap-4 lg:grid-cols-[3fr_1fr]">
           <div className="relative aspect-[16/10] overflow-hidden">
             <img src={p.images[img]} alt={p.name} width={1200} height={800} className="h-full w-full object-cover" />
-            <div className="absolute start-4 top-4"><DemoBadge /></div>
           </div>
           <div className="grid grid-cols-3 gap-4 lg:grid-cols-1">
             {p.images.map((src, i) => (

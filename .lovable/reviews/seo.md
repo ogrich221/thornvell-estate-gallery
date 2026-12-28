@@ -14,7 +14,7 @@
 | Home page search metadata is set | low | passing |
 | Social preview basics are set | low | passing |
 
-Added a sitemap listing six public pages and referenced it in the crawler rules. Verified HTTP 200, valid XML, primary-domain URLs, and the crawler reference in preview. Demonstration property details are excluded until verified listings replace them.
+Added a sitemap listing six public pages and referenced it in the crawler rules. Verified HTTP 200, valid XML, primary-domain URLs, and the crawler reference in preview. Individual property detail routes are excluded.
 
 This is a foundations review. It does not establish whether Google has indexed your pages, where they rank, or how much search traffic they receive; those need Google Search Console evidence. The broader content and metadata reviews have not been run.
 

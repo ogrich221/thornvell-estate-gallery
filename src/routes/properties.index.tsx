@@ -50,7 +50,7 @@ function Properties() {
 
   return (
     <>
-      <PageHero title={title}>{l.text}</PageHero>
+      <PageHero title={title} />
       <section className="mx-auto max-w-7xl px-6 py-16">
         <div className="flex flex-wrap gap-3">
           <select aria-label={t.search.location} className={sel} value={s.location ?? ""} onChange={(e) => set({ location: e.target.value || undefined })}>

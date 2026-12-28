@@ -17,7 +17,6 @@ export function ListingIndex() {
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div className="max-w-2xl">
             <h2 className="text-4xl leading-tight text-balance md:text-5xl">{t.home.listTitle}</h2>
-            <p className="mt-4 text-ivory/75">{t.home.listNote}</p>
           </div>
           <Link to="/properties" search={{}} className={btn({ variant: "ghostLight" })}>{t.common.viewAll}</Link>
         </div>
@@ -26,7 +25,6 @@ export function ListingIndex() {
             {SHOWN.map((p, i) => (
               <img key={p.id} src={p.images[0]} alt={i === active ? p.name : ""} loading="lazy" width={1200} height={800} className={cn("absolute inset-0 h-full w-full object-cover transition-opacity duration-500", i === active ? "opacity-100" : "opacity-0")} />
             ))}
-            <span className="absolute bottom-0 start-0 bg-navy px-4 py-3 text-sm text-ivory">{t.common.demo}</span>
           </div>
           <ul className="flex flex-col justify-between border-t border-ivory/20">
             {SHOWN.map((p, i) => (

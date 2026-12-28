@@ -40,7 +40,6 @@ export type Property = {
   images: string[];
 };
 
-// DEMONSTRATION LISTINGS ONLY — replace with verified properties.
 export const PROPERTIES: Property[] = [
   { id: "hillcrest-residence", name: "The Hillcrest Residence", city: "Malibu", state: "California", type: "villas", mode: "buy", price: 3062500, beds: 5, baths: 6, size: 6200, status: "Available", images: [hero, interior, cta] },
   { id: "skyline-penthouse", name: "Skyline Penthouse", city: "Manhattan", state: "New York", type: "penthouses", mode: "rent", price: 10625, beds: 3, baths: 3, size: 2400, status: "Available", images: [apartment, interior, invest] },

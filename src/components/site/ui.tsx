@@ -1,5 +1,4 @@
 import { cva, type VariantProps } from "class-variance-authority";
-import { useI18n } from "@/lib/i18n";
 
 export const btn = cva(
   "inline-flex items-center justify-center gap-2 text-center text-sm font-semibold transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50",
@@ -19,8 +18,3 @@ export const btn = cva(
   },
 );
 export type BtnProps = VariantProps<typeof btn>;
-
-export function DemoBadge() {
-  const { t } = useI18n();
-  return <span className="bg-ivory px-3 py-1 text-xs font-semibold text-navy">{t.common.demo}</span>;
-}
