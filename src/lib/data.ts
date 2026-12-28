@@ -42,16 +42,16 @@ export type Property = {
 
 // DEMONSTRATION LISTINGS ONLY — replace with verified properties.
 export const PROPERTIES: Property[] = [
-  { id: "hillcrest-residence", name: "The Hillcrest Residence", city: "Malibu", state: "California", type: "villas", mode: "buy", price: 2450000, beds: 5, baths: 6, size: 6200, status: "Available", images: [hero, interior, cta] },
-  { id: "skyline-penthouse", name: "Skyline Penthouse", city: "Manhattan", state: "New York", type: "penthouses", mode: "rent", price: 8500, beds: 3, baths: 3, size: 2400, status: "Available", images: [apartment, interior, invest] },
-  { id: "meridian-tower", name: "Meridian Office Tower", city: "Chicago", state: "Illinois", type: "offices", mode: "rent", price: 32000, beds: 0, baths: 8, size: 18000, status: "Under Offer", images: [commercial, invest] },
-  { id: "ashford-park-estate", name: "Ashford Park Estate", city: "Austin", state: "Texas", type: "gated", mode: "buy", price: 1150000, beds: 4, baths: 4, size: 4100, status: "Available", images: [estate, home, interior] },
-  { id: "valley-view-plot", name: "Valley View Land", city: "Asheville", state: "North Carolina", type: "land", mode: "buy", price: 380000, beds: 0, baths: 0, size: 43560, status: "Coming Soon", images: [land, estate] },
-  { id: "linden-apartments", name: "Linden Court Apartments", city: "Seattle", state: "Washington", type: "buildings", mode: "buy", price: 5200000, beds: 24, baths: 24, size: 26000, status: "Available", images: [invest, apartment] },
-  { id: "willow-house", name: "Willow Manor", city: "Greenwich", state: "Connecticut", type: "mansions", mode: "rent", price: 12000, beds: 5, baths: 5, size: 5400, status: "Available", images: [mansion, interior, home] },
-  { id: "garnet-townhouse", name: "Garnet Row Townhouse", city: "Boston", state: "Massachusetts", type: "townhouses", mode: "buy", price: 3900000, beds: 4, baths: 3, size: 3100, status: "Available", images: [townhouse, interior] },
-  { id: "harbour-apartment", name: "Harbor Walk Apartment", city: "Miami", state: "Florida", type: "apartments", mode: "buy", price: 1280000, beds: 2, baths: 2, size: 1450, status: "Available", images: [marina] },
-  { id: "marlowe-shop", name: "Marlowe Corner Shop", city: "Brooklyn", state: "New York", type: "shops", mode: "rent", price: 9500, beds: 0, baths: 1, size: 1200, status: "Available", images: [shop] },
+  { id: "hillcrest-residence", name: "The Hillcrest Residence", city: "Malibu", state: "California", type: "villas", mode: "buy", price: 3062500, beds: 5, baths: 6, size: 6200, status: "Available", images: [hero, interior, cta] },
+  { id: "skyline-penthouse", name: "Skyline Penthouse", city: "Manhattan", state: "New York", type: "penthouses", mode: "rent", price: 10625, beds: 3, baths: 3, size: 2400, status: "Available", images: [apartment, interior, invest] },
+  { id: "meridian-tower", name: "Meridian Office Tower", city: "Chicago", state: "Illinois", type: "offices", mode: "rent", price: 40000, beds: 0, baths: 8, size: 18000, status: "Under Offer", images: [commercial, invest] },
+  { id: "ashford-park-estate", name: "Ashford Park Estate", city: "Austin", state: "Texas", type: "gated", mode: "buy", price: 1437500, beds: 4, baths: 4, size: 4100, status: "Available", images: [estate, home, interior] },
+  { id: "valley-view-plot", name: "Valley View Land", city: "Asheville", state: "North Carolina", type: "land", mode: "buy", price: 475000, beds: 0, baths: 0, size: 43560, status: "Coming Soon", images: [land, estate] },
+  { id: "linden-apartments", name: "Linden Court Apartments", city: "Seattle", state: "Washington", type: "buildings", mode: "buy", price: 6500000, beds: 24, baths: 24, size: 26000, status: "Available", images: [invest, apartment] },
+  { id: "willow-house", name: "Willow Manor", city: "Greenwich", state: "Connecticut", type: "mansions", mode: "rent", price: 15000, beds: 5, baths: 5, size: 5400, status: "Available", images: [mansion, interior, home] },
+  { id: "garnet-townhouse", name: "Garnet Row Townhouse", city: "Boston", state: "Massachusetts", type: "townhouses", mode: "buy", price: 4875000, beds: 4, baths: 3, size: 3100, status: "Available", images: [townhouse, interior] },
+  { id: "harbour-apartment", name: "Harbor Walk Apartment", city: "Miami", state: "Florida", type: "apartments", mode: "buy", price: 1600000, beds: 2, baths: 2, size: 1450, status: "Available", images: [marina] },
+  { id: "marlowe-shop", name: "Marlowe Corner Shop", city: "Brooklyn", state: "New York", type: "shops", mode: "rent", price: 11875, beds: 0, baths: 1, size: 1200, status: "Available", images: [shop] },
 ];
 
 /** States with their cities, for the location menus. */
