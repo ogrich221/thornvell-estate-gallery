@@ -5,6 +5,7 @@ import { IMAGES } from "@/lib/data";
 import { useI18n } from "@/lib/i18n";
 
 export const Route = createFileRoute("/about")({
+  staticData: { sitemap: true },
   head: ({ match: { context: { t } } }) => ({
     meta: [
       { title: `${t.nav.about} — Thornvell Assets Realty` },

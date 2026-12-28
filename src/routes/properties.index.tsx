@@ -17,6 +17,7 @@ const search = z.object({
 });
 
 export const Route = createFileRoute("/properties/")({
+  staticData: { sitemap: true },
   validateSearch: search,
   head: ({ match: { context: { t } } }) => ({
     meta: [

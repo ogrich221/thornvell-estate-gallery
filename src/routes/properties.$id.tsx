@@ -9,6 +9,7 @@ import { useFavorites } from "@/lib/favorites";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/properties/$id")({
+  staticData: { sitemap: false },
   loader: ({ params }) => {
     const p = PROPERTIES.find((x) => x.id === params.id);
     if (!p) throw notFound();

@@ -12,3 +12,4 @@
 - [x] Working light/dark theme switch across every page
 - [x] Fits phones, tablets and laptops
 - [x] Turn the white area the owner marked gold
+- [x] Add and verify the public sitemap and its robots.txt reference

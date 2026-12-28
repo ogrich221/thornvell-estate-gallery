@@ -4,6 +4,7 @@ import { EnquiryForm } from "@/components/site/EnquiryForm";
 import { useI18n } from "@/lib/i18n";
 
 export const Route = createFileRoute("/sell")({
+  staticData: { sitemap: true },
   head: ({ match: { context: { t } } }) => ({
     meta: [
       { title: `${t.nav.sell} — Thornvell Assets Realty` },

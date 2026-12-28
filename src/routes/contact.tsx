@@ -5,6 +5,7 @@ import { ContactDetails } from "@/components/site/Shared";
 import { useI18n } from "@/lib/i18n";
 
 export const Route = createFileRoute("/contact")({
+  staticData: { sitemap: true },
   head: ({ match: { context: { t } } }) => ({
     meta: [
       { title: `${t.nav.contact} — Thornvell Assets Realty` },

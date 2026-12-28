@@ -13,3 +13,5 @@
 - Visitor text lives in `src/lib/i18n/<lang>.ts`, never inline: `en.ts` defines the shape and a test fails when any language misses a text.
 - Language and theme are cookies read in the root `beforeLoad` (`src/lib/preference.ts`), so the server sends the right version without a flash.
 - `ink` is navy as text or lines and flips in the dark theme; `navy` is a surface and stays dark. Use `text-ink`, not `text-navy`, except on gold or ivory surfaces.
+
+- Sitemap static paths come from the router via `src/lib/sitemap.ts`; every route must set `staticData.sitemap` to keep discovery decisions explicit. Demo property details stay excluded until replaced by verified listings.
