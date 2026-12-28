@@ -13,6 +13,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Header, Footer } from "../components/site/Layout";
+import { LiveChat } from "../components/site/LiveChat";
 import { loadTheme, useTheme } from "../lib/theme";
 import { dirOf, loadI18n, useI18n, type Lang } from "../lib/i18n";
 
@@ -143,6 +144,7 @@ function RootComponent() {
         <Outlet />
       </main>
       <Footer />
+      <LiveChat />
     </QueryClientProvider>
   );
 }
