@@ -8,7 +8,7 @@ export function ContactDetails() {
   const { t } = useI18n();
   return (
     <p className="text-sm">
-      <span className="block font-semibold text-ink">{t.common.email}</span>
+      <span className="block font-semibold text-ink">{t.common.team}</span>
       <a href={`mailto:${CONTACT.email}`} className="mt-1 block break-all text-ink underline decoration-gold decoration-2 underline-offset-4">{CONTACT.email}</a>
     </p>
   );

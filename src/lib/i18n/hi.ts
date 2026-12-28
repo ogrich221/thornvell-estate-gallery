@@ -3,6 +3,7 @@ import type { Dict } from "./en";
 export const hi: Dict = {
   nav: { home: "होम", properties: "संपत्तियाँ", buy: "खरीदें", rent: "किराए पर लें", sell: "बेचें", about: "हमारे बारे में", insights: "लेख", contact: "संपर्क", open: "मेनू खोलें", close: "मेनू बंद करें", language: "भाषा", darkTheme: "गहरी थीम चुनें", lightTheme: "हल्की थीम चुनें" },
   common: {
+    team: "सहायता और संपर्क टीम",
     advisor: "सलाहकार से बात करें",
     viewAll: "सभी संपत्तियाँ देखें",
     view: "संपत्ति देखें",
@@ -79,6 +80,7 @@ export const hi: Dict = {
     ],
   },
   form: {
+    sending: "भेजा जा रहा है…", eSend: "आपकी पूछताछ भेजी नहीं जा सकी। कृपया फिर से कोशिश करें या {email} पर लिखें।",
     name: "पूरा नाम", email: "ईमेल पता", phone: "फ़ोन नंबर", service: "सेवा", choose: "सेवा चुनें", location: "पसंदीदा स्थान", message: "संदेश", submit: "पूछताछ भेजें",
     eName: "कृपया अपना पूरा नाम लिखें", eEmail: "कृपया मान्य ईमेल पता लिखें", ePhone: "कृपया मान्य फ़ोन नंबर लिखें", eService: "कृपया एक सेवा चुनें", eMessage: "कृपया कम से कम 10 अक्षर लिखें",
     done: "आपकी पूछताछ के लिए धन्यवाद।", doneText: "हमारी टीम का सदस्य आपसे संपर्क करेगा।", again: "एक और पूछताछ भेजें",

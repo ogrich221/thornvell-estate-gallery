@@ -3,6 +3,7 @@ import type { Dict } from "./en";
 export const zh: Dict = {
   nav: { home: "首页", properties: "房源", buy: "买房", rent: "租房", sell: "卖房", about: "关于我们", insights: "文章", contact: "联系我们", open: "打开菜单", close: "关闭菜单", language: "语言", darkTheme: "切换到深色主题", lightTheme: "切换到浅色主题" },
   common: {
+    team: "客服与联系团队",
     advisor: "咨询顾问",
     viewAll: "查看全部房源",
     view: "查看房源",
@@ -79,6 +80,7 @@ export const zh: Dict = {
     ],
   },
   form: {
+    sending: "正在发送…", eSend: "咨询发送失败。请重试，或发送邮件至 {email}。",
     name: "姓名", email: "电子邮箱", phone: "电话号码", service: "服务", choose: "请选择服务", location: "意向位置", message: "留言", submit: "发送咨询",
     eName: "请输入您的姓名", eEmail: "请输入有效的电子邮箱", ePhone: "请输入有效的电话号码", eService: "请选择一项服务", eMessage: "请至少输入 10 个字符",
     done: "感谢您的咨询。", doneText: "我们的团队成员会与您联系。", again: "再次发送咨询",

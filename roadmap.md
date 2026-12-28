@@ -14,3 +14,6 @@
 - [x] Turn the white area the owner marked gold
 - [x] Add and verify the public sitemap and its robots.txt reference
 - [x] Live chat widget on every page
+- [x] contactourteam@thornvellassests.click as the support and contact address everywhere
+- [x] Enquiry forms save every message and email the team
+- [ ] Full enquiry text in the team email — waits on the owner setting up the thornvellassests.click email domain

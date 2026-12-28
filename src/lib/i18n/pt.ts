@@ -3,6 +3,7 @@ import type { Dict } from "./en";
 export const pt: Dict = {
   nav: { home: "Início", properties: "Imóveis", buy: "Comprar", rent: "Alugar", sell: "Vender", about: "Sobre nós", insights: "Artigos", contact: "Contato", open: "Abrir menu", close: "Fechar menu", language: "Idioma", darkTheme: "Mudar para o tema escuro", lightTheme: "Mudar para o tema claro" },
   common: {
+    team: "Equipe de suporte e contato",
     advisor: "Falar com um consultor",
     viewAll: "Ver todos os imóveis",
     view: "Ver imóvel",
@@ -79,6 +80,7 @@ export const pt: Dict = {
     ],
   },
   form: {
+    sending: "Enviando…", eSend: "Não foi possível enviar sua consulta. Tente novamente ou escreva para {email}.",
     name: "Nome completo", email: "Endereço de e-mail", phone: "Telefone", service: "Serviço", choose: "Selecione um serviço", location: "Localização preferida", message: "Mensagem", submit: "Enviar consulta",
     eName: "Informe seu nome completo", eEmail: "Informe um e-mail válido", ePhone: "Informe um telefone válido", eService: "Escolha um serviço", eMessage: "Escreva pelo menos 10 caracteres",
     done: "Obrigado pela sua consulta.", doneText: "Um membro da nossa equipe entrará em contato.", again: "Enviar outra consulta",

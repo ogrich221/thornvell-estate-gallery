@@ -93,4 +93,4 @@ export const ARTICLES: { slug: keyof Dict["articles"]; date: string; image: stri
 
 export const IMAGES = { headquarters, hero, intro, cta, interior, mansion, apartment, invest };
 
-export const CONTACT = { email: "contactsupport@charteredplatinumcargo.click" };
+export const CONTACT = { email: "contactourteam@thornvellassests.click" };

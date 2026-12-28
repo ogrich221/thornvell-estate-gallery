@@ -1,6 +1,7 @@
 export const en = {
   nav: { home: "Home", properties: "Properties", buy: "Buy", rent: "Rent", sell: "Sell", about: "About", insights: "Insights", contact: "Contact", open: "Open menu", close: "Close menu", language: "Language", darkTheme: "Switch to dark theme", lightTheme: "Switch to light theme" },
   common: {
+    team: "Support and contact team",
     advisor: "Speak to an advisor",
     viewAll: "View all properties",
     view: "View property",
@@ -77,6 +78,7 @@ export const en = {
     ],
   },
   form: {
+    sending: "Sending…", eSend: "We couldn’t send your enquiry. Please try again, or write to {email}.",
     name: "Full name", email: "Email address", phone: "Phone number", service: "Service", choose: "Select a service", location: "Preferred location", message: "Message", submit: "Send enquiry",
     eName: "Please enter your full name", eEmail: "Please enter a valid email address", ePhone: "Please enter a valid phone number", eService: "Please choose a service", eMessage: "Please write at least 10 characters",
     done: "Thank you for your enquiry.", doneText: "A member of our team will be in touch.", again: "Send another enquiry",

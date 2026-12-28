@@ -81,7 +81,8 @@ export function Footer() {
         <div>
           <Logo light />
           <p className="mt-6 font-display text-xl text-gold">{t.common.tagline}</p>
-          <a href={`mailto:${CONTACT.email}`} className="mt-4 block break-all text-sm text-ivory/75 hover:text-gold">{CONTACT.email}</a>
+          <p className="mt-6 text-sm font-semibold text-ivory">{t.common.team}</p>
+          <a href={`mailto:${CONTACT.email}`} className="mt-1 block break-all text-sm text-ivory/75 hover:text-gold">{CONTACT.email}</a>
         </div>
         <nav className="grid grid-cols-2 gap-x-14 gap-y-4 text-sm sm:grid-cols-3" aria-label="Footer">
           <Link to="/properties" search={{}} className={link}>{t.nav.properties}</Link>
