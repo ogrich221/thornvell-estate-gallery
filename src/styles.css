@@ -51,6 +51,7 @@
   --color-chart-3: var(--chart-3);
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
+  --color-ink: var(--ink);
   --color-navy: var(--navy);
   --color-navy-deep: var(--navy-deep);
   --color-gold: var(--gold);
@@ -58,8 +59,8 @@
   --color-ivory: var(--ivory);
   --color-slate: var(--slate);
   --color-charcoal: var(--charcoal);
-  --font-display: "Playfair Display", Georgia, serif;
-  --font-sans: "Manrope", system-ui, sans-serif;
+  --font-display: "Playfair Display", "Noto Naskh Arabic", "Noto Serif SC", "Noto Serif Devanagari", Georgia, serif;
+  --font-sans: "Manrope", "Noto Sans Arabic", "Noto Sans SC", "Noto Sans Devanagari", system-ui, sans-serif;
   --shadow-elegant: var(--shadow-elegant);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
@@ -73,6 +74,9 @@
 
 :root {
   --radius: 0.25rem;
+  color-scheme: light;
+  /* Navy as text and lines: turns ivory in the dark theme, while --navy stays a dark surface. */
+  --ink: oklch(0.22 0.04 260);
   --navy: oklch(0.22 0.04 260);
   --navy-deep: oklch(0.17 0.035 260);
   --gold: oklch(0.81 0.08 82);
@@ -102,16 +106,41 @@
   --chart-1: var(--gold); --chart-2: var(--navy); --chart-3: var(--slate); --chart-4: var(--gold-soft); --chart-5: var(--charcoal);
   --sidebar: var(--ivory); --sidebar-foreground: var(--charcoal); --sidebar-primary: var(--navy); --sidebar-primary-foreground: var(--ivory);
   --sidebar-accent: var(--secondary); --sidebar-accent-foreground: var(--navy); --sidebar-border: var(--border); --sidebar-ring: var(--gold);
-  --overlay-hero: linear-gradient(180deg, color-mix(in oklab, var(--navy-deep) 55%, transparent) 0%, color-mix(in oklab, var(--navy-deep) 35%, transparent) 40%, color-mix(in oklab, var(--navy-deep) 88%, transparent) 100%);
+  --overlay-photo: linear-gradient(180deg, transparent 35%, color-mix(in oklab, var(--navy-deep) 88%, transparent) 100%);
   --shadow-elegant: 0 24px 60px -24px color-mix(in oklab, var(--navy) 35%, transparent);
 }
 
+.dark {
+  color-scheme: dark;
+  --ink: oklch(0.96 0.008 85);
+  --navy: oklch(0.19 0.03 260);
+  --navy-deep: oklch(0.09 0.012 260);
+  --background: oklch(0.12 0.006 260);
+  --foreground: oklch(0.92 0.008 85);
+  --card: oklch(0.17 0.008 260);
+  --card-foreground: var(--foreground);
+  --popover: oklch(0.18 0.008 260);
+  --popover-foreground: var(--foreground);
+  --primary: var(--ink);
+  --primary-foreground: oklch(0.12 0.006 260);
+  --secondary: oklch(0.145 0.007 260);
+  --secondary-foreground: var(--ink);
+  --muted: oklch(0.22 0.01 260);
+  --muted-foreground: oklch(0.75 0.015 260);
+  --accent-foreground: oklch(0.19 0.03 260);
+  --destructive: oklch(0.72 0.17 25);
+  --border: oklch(0.29 0.01 260);
+  --input: oklch(0.36 0.01 260);
+  --shadow-elegant: 0 24px 60px -24px oklch(0 0 0 / 60%);
+}
+
 @layer base {
+  option, optgroup { background-color: var(--popover); color: var(--popover-foreground); }
   * {
     border-color: var(--color-border);
   }
 
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
@@ -121,11 +150,26 @@
   h1, h2, h3, .font-display { font-family: var(--font-display); letter-spacing: -0.01em; }
 }
 
-@utility eyebrow {
-  font-size: 0.72rem; letter-spacing: 0.28em; text-transform: uppercase; font-weight: 600; color: var(--gold);
+@utility bg-building-shade {
+  background: linear-gradient(0deg, var(--navy-deep) 2%, color-mix(in oklab, var(--navy-deep) 82%, transparent) 40%, transparent 66%);
+  @media (width >= 64rem) {
+    background: linear-gradient(90deg, color-mix(in oklab, var(--navy-deep) 92%, transparent) 0%, color-mix(in oklab, var(--navy-deep) 72%, transparent) 34%, transparent 58%);
+  }
 }
-@utility bg-hero-overlay { background: var(--overlay-hero); }
+@utility bg-photo-shade { background: var(--overlay-photo); }
 @utility fade-up {
   animation: fadeUp 0.9s cubic-bezier(.2,.7,.2,1) both;
 }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+/* Joined and stacked scripts break apart under tracking and need taller lines. */
+@layer base {
+  :is(:lang(ar), :lang(hi)) :is(h1, h2, h3, .font-display) { letter-spacing: 0; line-height: 1.4; }
+  :lang(zh) :is(h1, h2, h3, .font-display) { letter-spacing: 0; line-height: 1.3; }
+  /* Break Chinese headings at punctuation, never inside a word. */
+  :lang(zh) :is(h1, h2) { word-break: keep-all; overflow-wrap: anywhere; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
+}

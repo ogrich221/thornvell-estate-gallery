@@ -9,22 +9,28 @@ import intro from "@/assets/intro.jpg";
 import cta from "@/assets/cta.jpg";
 import interior from "@/assets/interior.jpg";
 import mansion from "@/assets/mansion.jpg";
+import headquarters from "@/assets/headquarters.jpg";
+import townhouse from "@/assets/p-townhouse.jpg";
+import marina from "@/assets/p-marina.jpg";
+import shop from "@/assets/p-shop.jpg";
+import { fill, num } from "@/lib/i18n";
+import type { Dict } from "@/lib/i18n/en";
 
-export const CATEGORIES = [
-  "Luxury Homes",
-  "Apartments",
-  "Commercial Properties",
-  "Residential Estates",
-  "Land and Plots",
-  "Investment Properties",
-] as const;
-export type Category = (typeof CATEGORIES)[number];
+export type PropertyType = keyof Dict["types"];
+export type TypeGroup = keyof Dict["typeGroups"];
+
+export const TYPE_GROUPS: Record<TypeGroup, PropertyType[]> = {
+  residential: ["villas", "mansions", "penthouses", "apartments", "townhouses", "gated"],
+  commercial: ["offices", "shops"],
+  investment: ["buildings", "land"],
+};
 
 export type Property = {
-  id: string;
+  id: keyof Dict["properties"];
   name: string;
-  location: string;
-  category: Category;
+  city: string;
+  state: string;
+  type: PropertyType;
   mode: "buy" | "rent";
   price: number;
   beds: number;
@@ -32,42 +38,59 @@ export type Property = {
   size: number;
   status: "Available" | "Under Offer" | "Coming Soon";
   images: string[];
-  description: string;
-  features: string[];
 };
 
 // DEMONSTRATION LISTINGS ONLY — replace with verified properties.
 export const PROPERTIES: Property[] = [
-  { id: "hillcrest-residence", name: "The Hillcrest Residence", location: "Coastal Heights", category: "Luxury Homes", mode: "buy", price: 2450000, beds: 5, baths: 6, size: 6200, status: "Available", images: [hero, interior, cta], description: "A cliffside contemporary residence with an infinity pool, panoramic sea views and warm stone-and-timber interiors.", features: ["Infinity pool", "Sea views", "Smart home", "Wine cellar", "4-car garage"] },
-  { id: "skyline-penthouse", name: "Skyline Penthouse", location: "City Centre", category: "Apartments", mode: "rent", price: 8500, beds: 3, baths: 3, size: 2400, status: "Available", images: [apartment, interior, invest], description: "A full-floor penthouse with floor-to-ceiling glazing and sweeping skyline views.", features: ["Concierge", "Private lift", "Gym access", "Two parking bays"] },
-  { id: "meridian-tower", name: "Meridian Office Tower", location: "Business District", category: "Commercial Properties", mode: "rent", price: 32000, beds: 0, baths: 8, size: 18000, status: "Under Offer", images: [commercial, invest], description: "Grade-A office floors with flexible plates, excellent transport links and modern services.", features: ["Grade-A spec", "Raised floors", "24/7 security", "EV charging"] },
-  { id: "ashford-park-estate", name: "Ashford Park Estate", location: "Northern Suburbs", category: "Residential Estates", mode: "buy", price: 1150000, beds: 4, baths: 4, size: 4100, status: "Available", images: [estate, home, interior], description: "Family homes within a gated, landscaped estate with a lake, walking trails and controlled access.", features: ["Gated community", "Lake views", "Private garden", "Clubhouse"] },
-  { id: "valley-view-plot", name: "Valley View Land", location: "Greenfield Valley", category: "Land and Plots", mode: "buy", price: 380000, beds: 0, baths: 0, size: 43560, status: "Coming Soon", images: [land, estate], description: "A gently sloping one-acre plot with open valley views, suited to a private residence.", features: ["1 acre", "Road access", "Utilities nearby", "Survey available"] },
-  { id: "linden-apartments", name: "Linden Court Apartments", location: "Riverside", category: "Investment Properties", mode: "buy", price: 5200000, beds: 24, baths: 24, size: 26000, status: "Available", images: [invest, apartment], description: "A modern 24-unit residential block positioned for long-term rental income.", features: ["24 units", "Balconies", "Lift access", "Bike storage"] },
-  { id: "willow-house", name: "Willow Manor", location: "Oak Ridge", category: "Luxury Homes", mode: "rent", price: 12000, beds: 5, baths: 5, size: 5400, status: "Available", images: [mansion, interior, home], description: "A contemporary family home with landscaped gardens and generous entertaining spaces.", features: ["Landscaped garden", "Home office", "Double garage", "Outdoor kitchen"] },
+  { id: "hillcrest-residence", name: "The Hillcrest Residence", city: "Malibu", state: "California", type: "villas", mode: "buy", price: 2450000, beds: 5, baths: 6, size: 6200, status: "Available", images: [hero, interior, cta] },
+  { id: "skyline-penthouse", name: "Skyline Penthouse", city: "Manhattan", state: "New York", type: "penthouses", mode: "rent", price: 8500, beds: 3, baths: 3, size: 2400, status: "Available", images: [apartment, interior, invest] },
+  { id: "meridian-tower", name: "Meridian Office Tower", city: "Chicago", state: "Illinois", type: "offices", mode: "rent", price: 32000, beds: 0, baths: 8, size: 18000, status: "Under Offer", images: [commercial, invest] },
+  { id: "ashford-park-estate", name: "Ashford Park Estate", city: "Austin", state: "Texas", type: "gated", mode: "buy", price: 1150000, beds: 4, baths: 4, size: 4100, status: "Available", images: [estate, home, interior] },
+  { id: "valley-view-plot", name: "Valley View Land", city: "Asheville", state: "North Carolina", type: "land", mode: "buy", price: 380000, beds: 0, baths: 0, size: 43560, status: "Coming Soon", images: [land, estate] },
+  { id: "linden-apartments", name: "Linden Court Apartments", city: "Seattle", state: "Washington", type: "buildings", mode: "buy", price: 5200000, beds: 24, baths: 24, size: 26000, status: "Available", images: [invest, apartment] },
+  { id: "willow-house", name: "Willow Manor", city: "Greenwich", state: "Connecticut", type: "mansions", mode: "rent", price: 12000, beds: 5, baths: 5, size: 5400, status: "Available", images: [mansion, interior, home] },
+  { id: "garnet-townhouse", name: "Garnet Row Townhouse", city: "Boston", state: "Massachusetts", type: "townhouses", mode: "buy", price: 3900000, beds: 4, baths: 3, size: 3100, status: "Available", images: [townhouse, interior] },
+  { id: "harbour-apartment", name: "Harbor Walk Apartment", city: "Miami", state: "Florida", type: "apartments", mode: "buy", price: 1280000, beds: 2, baths: 2, size: 1450, status: "Available", images: [marina] },
+  { id: "marlowe-shop", name: "Marlowe Corner Shop", city: "Brooklyn", state: "New York", type: "shops", mode: "rent", price: 9500, beds: 0, baths: 1, size: 1200, status: "Available", images: [shop] },
 ];
 
-export const LOCATIONS = Array.from(new Set(PROPERTIES.map((p) => p.location)));
+/** States with their cities, for the location menus. */
+export const STATES = Array.from(new Set(PROPERTIES.map((p) => p.state)))
+  .sort()
+  .map((state) => ({ state, cities: PROPERTIES.filter((p) => p.state === state).map((p) => p.city) }));
 
-export function formatPrice(p: Property) {
-  const s = "$" + p.price.toLocaleString("en-US");
-  return p.mode === "rent" ? `${s} / month` : s;
+export const locationOf = (p: Property) => `${p.city}, ${p.state}`;
+
+export type PropertyFilter = { location?: string | undefined; type?: string | undefined; mode?: "buy" | "rent" | undefined; price?: string | undefined };
+
+/** location is a state or a city; type is one property type or a whole group. */
+export function filterProperties(f: PropertyFilter) {
+  const [min, max] = (f.price ?? "-").split("-").map((x) => (x ? Number(x) : undefined));
+  const group = Object.entries(TYPE_GROUPS).find(([k]) => k === f.type)?.[1];
+  return PROPERTIES.filter(
+    (p) =>
+      (!f.location || p.state === f.location || p.city === f.location) &&
+      (!f.type || (group ? group.includes(p.type) : p.type === f.type)) &&
+      (!f.mode || p.mode === f.mode) &&
+      (min === undefined || p.price >= min) &&
+      (max === undefined || p.price <= max),
+  );
 }
 
-export const ARTICLES = [
-  { slug: "investment-basics", category: "Real Estate Investment", date: "Oct 21, 2026", title: "Building a Property Portfolio with Patience", intro: "Why long-term thinking, diligence and diversification matter more than timing the market.", image: invest },
-  { slug: "first-home", category: "Buying Your First Home", date: "Oct 08, 2026", title: "A Calm Guide to Buying Your First Home", intro: "From budgeting and viewings to verification and documentation — what to expect at each step.", image: home },
-  { slug: "commercial", category: "Commercial Property", date: "Sep 26, 2026", title: "What Businesses Should Look for in Office Space", intro: "Location, flexibility and lease terms: the factors that shape a sound commercial decision.", image: commercial },
-  { slug: "land", category: "Land Acquisition", date: "Sep 12, 2026", title: "Due Diligence Before Acquiring Land", intro: "Title checks, zoning, access and surveys — the essentials before committing to a plot.", image: land },
-  { slug: "ownership", category: "Property Ownership", date: "Aug 30, 2026", title: "Protecting Value Through Thoughtful Maintenance", intro: "How planned upkeep preserves comfort today and value for years to come.", image: interior },
-  { slug: "market", category: "Market Education", date: "Aug 14, 2026", title: "Reading the Property Market Without the Noise", intro: "Understanding supply, demand and pricing signals in plain terms.", image: apartment },
+export function formatPrice(p: Property, t: Dict) {
+  const price = "$" + num(p.price);
+  return p.mode === "rent" ? fill(t.common.month, { price }) : price;
+}
+
+export const ARTICLES: { slug: keyof Dict["articles"]; date: string; image: string }[] = [
+  { slug: "investment-basics", date: "2026-10-21", image: invest },
+  { slug: "first-home", date: "2026-10-08", image: home },
+  { slug: "commercial", date: "2026-09-26", image: commercial },
+  { slug: "land", date: "2026-09-12", image: land },
+  { slug: "ownership", date: "2026-08-30", image: interior },
+  { slug: "market", date: "2026-08-14", image: apartment },
 ];
 
-export const IMAGES = { hero, intro, cta };
+export const IMAGES = { headquarters, hero, intro, cta, interior, mansion, apartment, invest };
 
-export const CONTACT = {
-  email: "info@thornvellassets.com",
-  phone: "+1 (000) 000-0000",
-  whatsapp: "10000000000",
-  address: "Office address to be confirmed",
-};
+export const CONTACT = { email: "contactsupport@charteredplatinumcargo.click" };

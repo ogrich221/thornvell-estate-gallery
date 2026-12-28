@@ -1,3 +1,14 @@
 # Roadmap
 - [x] Thornvell site: home, properties, detail, sell, about, contact, insights
 - [x] Realistic photography throughout (mansions, apartments, skyscrapers, interiors, estates)
+- [x] New homepage design: unique, professional, convincing
+- [x] Working 10-language selector, top left, across every page
+- [x] Remove the watermark
+- [x] New browser-tab icon
+- [x] Remove Client Login
+- [x] Better property locations and property types
+- [x] All listings in US cities
+- [x] Top of homepage: ultra-modern building showing the company name
+- [x] Working light/dark theme switch across every page
+- [x] Fits phones, tablets and laptops
+- [x] Turn the white area the owner marked gold

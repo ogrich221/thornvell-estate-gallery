@@ -2,25 +2,31 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PageHero } from "@/components/site/Layout";
 import { EnquiryForm } from "@/components/site/EnquiryForm";
 import { ContactDetails } from "@/components/site/Shared";
+import { useI18n } from "@/lib/i18n";
 
 export const Route = createFileRoute("/contact")({
-  head: () => ({
+  head: ({ match: { context: { t } } }) => ({
     meta: [
-      { title: "Contact — Thornvell Assets Realty" },
-      { name: "description", content: "Speak with a Thornvell Assets Realty advisor about buying, renting, selling or investing." },
-      { property: "og:title", content: "Contact Thornvell Assets Realty" },
-      { property: "og:description", content: "Let’s talk about your property goals." },
+      { title: `${t.nav.contact} — Thornvell Assets Realty` },
+      { name: "description", content: t.contact.text },
+      { property: "og:title", content: `${t.nav.contact} — Thornvell Assets Realty` },
+      { property: "og:description", content: t.contact.text },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  component: () => (
+  component: Page,
+});
+
+function Page() {
+  const { t } = useI18n();
+  return (
     <>
-      <PageHero eyebrow="Contact" title="Let’s Talk About Your Property Goals.">Send an enquiry, call, or message us on WhatsApp. Client portal access is arranged by your advisor.</PageHero>
+      <PageHero title={t.contact.title}>{t.contact.text}</PageHero>
       <section className="mx-auto grid max-w-7xl gap-16 px-6 py-20 lg:grid-cols-[1fr_1.5fr]">
         <ContactDetails />
         <EnquiryForm />
       </section>
     </>
-  ),
-});
+  );
+}
