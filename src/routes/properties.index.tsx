@@ -1,6 +1,6 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { LocationOptions, TypeOptions } from "@/components/site/FilterOptions";
-import { filterProperties, parsePropertySearch } from "@/lib/data";
+import { filterProperties, parsePropertySearch, withMinimumResults } from "@/lib/data";
 import { PageHero } from "@/components/site/Layout";
 import { PropertyCard } from "@/components/site/PropertyCard";
 import { fill, useI18n } from "@/lib/i18n";
@@ -34,6 +34,7 @@ function Properties() {
   if (s.sort === "price-asc") list = [...list].sort((a, b) => a.price - b.price);
   if (s.sort === "price-desc") list = [...list].sort((a, b) => b.price - a.price);
   if (s.sort === "size-desc") list = [...list].sort((a, b) => b.size - a.size);
+  if (!s.saved) list = withMinimumResults(list, s, 5);
 
   const sel = "border border-input bg-card px-4 py-3 text-sm text-ink outline-none focus:border-gold";
   const title = s.mode === "buy" ? l.buyTitle : s.mode === "rent" ? l.rentTitle : l.title;

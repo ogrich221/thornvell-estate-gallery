@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { openPoints } from "@/lib/checklist";
-import { filterProperties, parsePropertySearch } from "@/lib/data";
+import { filterProperties, parsePropertySearch, withMinimumResults } from "@/lib/data";
 import { DICTS, LANGS } from "@/lib/i18n";
 import { ARTICLE_BODIES } from "@/lib/i18n/articles";
 import { en } from "@/lib/i18n/en";
@@ -44,6 +44,16 @@ describe("property search", () => {
     expect(ids({ location: "Dublin" })).toEqual(["dublin-ballsbridge-townhouse", "dublin-docklands-penthouse", "dublin-ifsc-offices"]);
     expect(ids({ type: "commercial" })).toEqual(["meridian-tower", "marlowe-shop", "dublin-ifsc-offices", "cork-st-patrick-shop"]);
     expect(ids({ type: "villas", mode: "rent" })).toEqual([]);
+  });
+
+  it("shows at least 5 properties when a search has fewer matches", () => {
+    const galway = withMinimumResults(filterProperties({ location: "Galway" }), { location: "Galway" });
+    expect(galway.length).toBeGreaterThanOrEqual(5);
+    expect(galway[0]?.id).toBe("galway-bay-land");
+    expect(galway.slice(0, 5).every((p) => p.state === "Ireland")).toBe(true);
+
+    const empty = withMinimumResults(filterProperties({ type: "villas", mode: "rent" }), { type: "villas", mode: "rent" });
+    expect(empty.length).toBe(5);
   });
 
   it("ignores filters a mistyped link gets wrong and keeps the right ones", () => {

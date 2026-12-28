@@ -102,6 +102,27 @@ export function filterProperties(f: PropertyFilter) {
   );
 }
 
+/** Ensures search results show at least `min` properties by appending the closest related listings. */
+export function withMinimumResults(matches: Property[], f: PropertyFilter, min = 5): Property[] {
+  if (matches.length >= min) return matches;
+  const seen = new Set(matches.map((p) => p.id));
+  const targetState = f.location ? (PROPERTIES.find((p) => p.city === f.location)?.state ?? f.location) : undefined;
+  const targetGroup = f.type
+    ? (Object.entries(TYPE_GROUPS).find(([k, types]) => k === f.type || types.includes(f.type as PropertyType))?.[1] ?? [])
+    : [];
+  const [pMin, pMax] = (f.price ?? "-").split("-").map((x) => (x ? Number(x) : undefined));
+  const score = (p: Property) =>
+    (targetState && (p.state === targetState || p.city === f.location) ? 4 : 0) +
+    (f.mode && p.mode === f.mode ? 2 : 0) +
+    (f.type && (p.type === f.type || targetGroup.includes(p.type)) ? 2 : 0) +
+    (f.price && (pMin === undefined || p.price >= pMin) && (pMax === undefined || p.price <= pMax) ? 1 : 0);
+
+  const related = PROPERTIES.filter((p) => !seen.has(p.id))
+    .sort((a, b) => score(b) - score(a))
+    .slice(0, min - matches.length);
+  return [...matches, ...related];
+}
+
 export function formatPrice(p: Property, t: Dict) {
   const price = "$" + num(p.price);
   return p.mode === "rent" ? fill(t.common.month, { price }) : price;
